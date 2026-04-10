@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KitchenAI — What's in your kitchen?</title>
+  <meta name="description" content="Add your available ingredients and instantly discover delicious recipes you can make right now. No more food waste!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🍳</span>
+        <span class="logo-text">KitchenAI</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-link">Recipes</a>
+        <a href="#" class="nav-link">About</a>
+        <button class="btn-primary nav-cta" id="navCta">Get Started</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>AI-Powered Recipe Discovery</span>
+      </div>
+      <h1 class="hero-title">
+        What's in your<br/>
+        <span class="title-accent">kitchen?</span>
+      </h1>
+      <div class="title-underline"></div>
+      <p class="hero-subtitle">Add your ingredients and discover recipes you can make right now</p>
+    </section>
+
+    <!-- Ingredient Input Card -->
+    <section class="input-section">
+      <div class="input-card" id="inputCard">
+        <div class="card-label">ADD INGREDIENTS</div>
+
+        <div class="input-row">
+          <div class="input-wrapper">
+            <span class="input-icon">🔍</span>
+            <input
+              type="text"
+              id="ingredientInput"
+              class="ingredient-input"
+              placeholder="e.g. chicken, tomato, garlic..."
+              autocomplete="off"
+            />
+          </div>
+          <button class="btn-add" id="addBtn">
+            <span>Add</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+
+        <div class="quick-add-row">
+          <span class="quick-label">Quick add:</span>
+          <div class="quick-tags" id="quickTags">
+            <button class="quick-tag" data-ingredient="chicken">🍗 chicken</button>
+            <button class="quick-tag" data-ingredient="garlic">🧄 garlic</button>
+            <button class="quick-tag" data-ingredient="onion">🧅 onion</button>
+            <button class="quick-tag" data-ingredient="tomato">🍅 tomato</button>
+            <button class="quick-tag" data-ingredient="pasta">🍝 pasta</button>
+            <button class="quick-tag" data-ingredient="egg">🥚 egg</button>
+            <button class="quick-tag" data-ingredient="potato">🥔 potato</button>
+            <button class="quick-tag" data-ingredient="cheese">🧀 cheese</button>
+            <button class="quick-tag" data-ingredient="rice">🍚 rice</button>
+            <button class="quick-tag" data-ingredient="lemon">🍋 lemon</button>
+            <button class="quick-tag" data-ingredient="beef">🥩 beef</button>
+            <button class="quick-tag" data-ingredient="spinach">🥬 spinach</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Ingredients -->
+      <div class="selected-section" id="selectedSection">
+        <div class="selected-header">
+          <span class="section-label">SELECTED INGREDIENTS</span>
+          <button class="btn-clear" id="clearAll" style="display:none;">Clear all</button>
+        </div>
+        <div class="selected-tags" id="selectedTags">
+          <p class="empty-msg" id="emptyMsg">None yet — add some above</p>
+        </div>
+        <button class="btn-find" id="findBtn" disabled>
+          Find Recipes
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" style="display:none;">
+      <span class="loader-bowl">🍲</span>
+      <p>Finding recipes…</p>
+    </div>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display:none;">
+      <div class="results-hd results-header">
+        <h2 class="results-title">Recipes for You</h2>
+        <span class="results-count-badge results-count" id="resultsCount"></span>
+      </div>
+      <div class="recipes-grid" id="recipesGrid"></div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat">
+        <span class="stat-number">500+</span>
+        <span class="stat-label">Recipes</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number">50k+</span>
+        <span class="stat-label">Cooks</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number">0%</span>
+        <span class="stat-label">Food Waste</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Recipe Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
